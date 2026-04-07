@@ -110,6 +110,14 @@ Simply re-run the install command or download the latest release to overwrite th
 5. Click "Load unpacked" and select the extracted folder
 6. The extension will automatically connect to the autocli daemon
 
+### Daemon Auth and Upgrade Notes
+
+- Browser-mode commands now authenticate to the local daemon with a token stored at `~/.autocli/daemon-token`
+- The CLI loads this token automatically; no manual copy/paste is required for the default local setup
+- If you upgraded from an older AutoCLI build, reload the unpacked Chrome extension once in `chrome://extensions` so it reconnects with the daemon token
+- For custom setups, you can override the token with `AUTOCLI_DAEMON_TOKEN`
+- `autocli doctor` prints the daemon token path together with daemon and extension connectivity
+
 > Public mode commands (hackernews, devto, lobsters, etc.) work without the extension.
 
 ## Skill Install
@@ -143,6 +151,9 @@ autocli twitter search "rust lang" --limit 10
 
 # Run diagnostics
 autocli doctor
+
+# Review daemon token path / extension connectivity
+# (included in doctor output)
 
 # Generate shell completions
 autocli completion bash >> ~/.bashrc

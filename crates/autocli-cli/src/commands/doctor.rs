@@ -1,6 +1,6 @@
-use colored::Colorize;
-use autocli_browser::DaemonClient;
+use autocli_browser::{daemon_token_path, DaemonClient};
 use autocli_external::is_binary_installed;
+use colored::Colorize;
 
 pub async fn run_doctor() {
     println!("{}", "autocli diagnostics".bold());
@@ -34,15 +34,25 @@ pub async fn run_doctor() {
     let daemon_running = client.is_running().await;
     print_check("Daemon running", daemon_running);
 
-    // 3. Check extension connected
-    if daemon_running {
-        let ext_connected = client.is_extension_connected().await;
-        print_check("Chrome extension connected", ext_connected);
+    // 3. Check local daemon token state
+    let token_path = daemon_token_path();
+    print_check("Daemon token file", token_path.exists());
+    println!("  Path: {}", token_path.display());
+
+    // 4. Check extension connected
+    let ext_connected = if daemon_running {
+        client.is_extension_connected().await
     } else {
-        print_check("Chrome extension connected", false);
+        false
+    };
+    print_check("Chrome extension connected", ext_connected);
+    if daemon_running && !ext_connected {
+        println!(
+            "  Hint: If you upgraded from an older AutoCLI build, reload the unpacked Chrome extension once."
+        );
     }
 
-    // 4. Check external CLIs
+    // 5. Check external CLIs
     println!();
     println!("{}", "External CLIs:".bold());
     for name in &["gh", "docker", "kubectl"] {
@@ -50,14 +60,14 @@ pub async fn run_doctor() {
         print_check(name, installed);
     }
 
-    // 5. Check CDP endpoint
+    // 6. Check CDP endpoint
     let cdp = std::env::var("AUTOCLI_CDP_ENDPOINT").ok();
     if let Some(endpoint) = cdp {
         println!();
         println!("CDP endpoint: {}", endpoint);
     }
 
-    // 6. Print adapter stats
+    // 7. Print adapter stats
     println!();
     println!("{}", "Adapter stats:".bold());
     // Will be filled in by main.rs passing registry info
