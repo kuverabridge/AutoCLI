@@ -12,6 +12,7 @@ pub mod bridge;
 pub mod cdp;
 
 pub use bridge::BrowserBridge;
+pub use auth::daemon_token_path;
 pub use page::DaemonPage;
 pub use cdp::CdpPage;
 pub use daemon::Daemon;

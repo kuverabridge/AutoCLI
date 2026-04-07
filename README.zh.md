@@ -110,6 +110,14 @@ cp target/release/autocli /usr/local/bin/   # macOS / Linux
 5. 点击「加载已解压的扩展程序」，选择解压后的文件夹
 6. 扩展安装后会自动连接 autocli daemon
 
+### Daemon 鉴权与升级说明
+
+- 浏览器模式命令现在会使用保存在 `~/.autocli/daemon-token` 的 token 访问本地 daemon
+- CLI 会自动读取这个 token，默认本地安装场景下无需手动复制
+- 如果你是从旧版 AutoCLI 升级，请到 `chrome://extensions` 里把已加载的扩展手动重载一次，让它用新的 daemon token 重新连接
+- 自定义部署场景可通过 `AUTOCLI_DAEMON_TOKEN` 覆盖 token
+- `autocli doctor` 会输出 daemon token 路径，以及 daemon / 扩展连接状态
+
 > Public 模式命令（hackernews、devto、lobsters 等）无需安装扩展即可使用。
 
 ## Skill 安装
@@ -143,6 +151,9 @@ autocli twitter search "rust lang" --limit 10
 
 # 运行诊断
 autocli doctor
+
+# 查看 daemon token 路径 / 扩展连接状态
+# （包含在 doctor 输出中）
 
 # 生成 Shell 补全
 autocli completion bash >> ~/.bashrc

@@ -110,6 +110,14 @@ cp target/release/autocli /usr/local/bin/   # macOS / Linux
 5. 「パッケージ化されていない拡張機能を読み込む」をクリックし、解凍したフォルダを選択
 6. 拡張機能は自動的に autocli daemon に接続されます
 
+### Daemon 認証とアップグレード時の注意
+
+- ブラウザモードのコマンドは、`~/.autocli/daemon-token` に保存されたトークンでローカル daemon に接続します
+- CLI はこのトークンを自動で読み込むため、通常のローカル構成では手動コピーは不要です
+- 旧バージョンの AutoCLI からアップグレードした場合は、`chrome://extensions` で unpacked extension を一度リロードして、daemon token で再接続させてください
+- カスタム構成では `AUTOCLI_DAEMON_TOKEN` でトークンを上書きできます
+- `autocli doctor` は daemon token のパスと daemon / 拡張機能の接続状態を表示します
+
 > Public モードのコマンド（hackernews、devto、lobsters など）は拡張機能なしで使用できます。
 
 ## Skill インストール
@@ -143,6 +151,9 @@ autocli twitter search "rust lang" --limit 10
 
 # 診断を実行
 autocli doctor
+
+# daemon token のパス / 拡張機能の接続状態を確認
+# （doctor の出力に含まれます）
 
 # シェル補完を生成
 autocli completion bash >> ~/.bashrc
